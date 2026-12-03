@@ -3,29 +3,40 @@ const fs = require("fs").promises;
 const readCSVTest = async () => {
   try {
     const data = (await fs.readFile("test.csv", "utf8")).split(/\r?\n/);
-    const array = [];
-
+    const objects = [];
     const keys = data[0].split(",");
 
     for (let i = 1; i < data.length; i++) {
-      const object = {};
-      const elements = [];
-      const currentValue = data[i];
+      const rowObject = {};
+      const value = [];
+      const currentRowString = data[i];
+      console.log(currentRowString);
       let insideQuotes = false;
-      //need to make a state machine
-      for (let k = 0; k < currentValue.length; k++) {
-        if (currentValue[k] === `"`) {
+      let lastQuotemarkIndex;
+      let insideComma = true;
+      let lastCommaIndex = undefined;
+
+      for (let k = 0; k < currentRowString.length; k++) {
+        if (currentRowString[k] === "," && !insideQuotes) {
+          if (lastCommaIndex) {
+            value.push(currentRowString.slice(lastCommaIndex + 1, k));
+          } else {
+            value.push(currentRowString.slice(0, k));
+          }
+          lastCommaIndex = k;
+        }
+        if (currentRowString[k] === `"` && !insideQuotes) {
+          lastQuotemarkIndex = k;
           insideQuotes = true;
-        }
-
-        if (insideQuotes) {
+        } else if (currentRowString[k] === `"` && insideQuotes) {
+          insideQuotes = false;
         }
       }
-
+      console.log(value);
       for (let j = 0; j < keys.length; j++) {
-        object[keys[j]] = elements[j];
+        row[keys[j]] = elements[j];
       }
-      array.push(object);
+      objects.push(row);
     }
   } catch (error) {
     console.error("Error reading file:", error);
