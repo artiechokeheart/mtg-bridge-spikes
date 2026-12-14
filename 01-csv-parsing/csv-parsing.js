@@ -19,7 +19,7 @@ const parseDataFromCSVFile = async () => {
 
     const records = parse(data, { columns: true, skip_empty_lines: true });
 
-    // await fs.writeFile("data.json", JSON.stringify(data, null, 2), "utf8");
+    await fs.writeFile("data.json", JSON.stringify(records, null, 2), "utf8");
     console.log("json successful", records.length);
   } catch (error) {
     console.error("Error reading file:", error);
