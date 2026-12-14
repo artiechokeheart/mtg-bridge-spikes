@@ -7,7 +7,6 @@ const readCSVTest = async () => {
     const keys = data[0].split(",");
 
     for (let i = 1; i < data.length; i++) {
-      const rowObject = {};
       const value = [];
       const currentRowString = data[i];
       console.log(currentRowString);
@@ -32,7 +31,6 @@ const readCSVTest = async () => {
           insideQuotes = false;
         }
       }
-      console.log(value);
       for (let j = 0; j < keys.length; j++) {
         row[keys[j]] = elements[j];
       }
@@ -44,8 +42,6 @@ const readCSVTest = async () => {
 };
 
 readCSVTest();
-
-const CSVStateMachine = () => {};
 
 const writeToJSON = async () => {
   try {
