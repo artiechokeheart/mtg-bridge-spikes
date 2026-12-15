@@ -2,27 +2,34 @@
 
 ## Question
 
-What am I trying to find out?
+Can I convert data sets from different sources into othe same 'canonical model'?
+What are the main differences?
+What should be our cosiderations when adding a new module to MTG-bridge?
 
 ## Reason
 
-Why is this important to MTG Bridge?
+### Why is this important to MTG Bridge?
+
+This will be the main way data is recieved, converted and then stored on MTG bridge.
 
 ## Related Requirement
 
-Which requirement or section of the design specification does this relate to?
+Sort of all of it?
 
 ## Timebox
 
-Maximum time allocated:
+Maximum time allocated: 30 mins (reccomended)
 
 ## Experiment
 
-What is the smallest piece of code or investigation that will answer the question?
+### What is the smallest piece of code or investigation that will answer the question?
+
+Use hardcoded examples of data taken from two sources of the same card/s. Normalise them into one model.
 
 ## Success Criteria
 
 What needs to happen for me to consider the experiment successful?
+This can be created and tested in the given timebox
 
 ## Results
 
