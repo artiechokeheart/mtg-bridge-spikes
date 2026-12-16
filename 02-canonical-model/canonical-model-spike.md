@@ -31,32 +31,39 @@ Use hardcoded examples of data taken from two sources of the same card/s. Normal
 What needs to happen for me to consider the experiment successful?
 This can be created and tested in the given timebox
 
-## Results
+## Results & Findings
 
-What actually happened?
+Achieved this, biggest issue is the amount of data provided in the scryfall json vs the manabox CSV. Big discrepancies in how certain things are records (i.e foiling).
 
-## Findings
+scryfall json -
+"foil": true,
+"nonfoil": true,
+"finishes": ["nonfoil", "foil"],
 
-What have I learned?
+manabox CSV
+"Foil": "normal",
 
 ## Limitations
 
 What have I deliberately not investigated?
+Not every website or data discrepancy was looked at.
 
 ## Outcome
 
-- [ ] Assumption validated
+- [x] Assumption validated
 - [ ] Assumption disproved
 - [ ] Further investigation required
 
 ## Impact on High-Level Design
 
-What architectural decision does this inform?
+### What architectural decision does this inform?
+
+Proof of concept for MPV design/card discrepancy checker.
 
 ## Follow-up Tasks
 
-What needs investigating or implementing later?
+### What needs investigating or implementing later?
 
---
+What differences there are, where they are, how CSV is limited to JSON data. What our main source of truth will be.
 
 Template provided by ChatGPT.
